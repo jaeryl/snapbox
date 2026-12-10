@@ -3267,3 +3267,79 @@ body.intro-on main *::after {
     font-size: 1.1rem;
   }
 }
+
+/* ===== Mobile team profile card fix =====
+   The card was taller than the screen and its name and quote were cut off.
+   Make it scrollable, shrink the photo and tighten the spacing. */
+@media (max-width:760px) {
+  #member {
+    width: 94vw;
+    max-width: 94vw;
+    max-height: 90svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-card {
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+  }
+  .m-full {
+    height: clamp(180px,32svh,260px);
+    border-radius: 28px 28px 0 0;
+  }
+  .m-left {
+    padding: 22px 22px 30px;
+    justify-content: flex-start;
+  }
+  .m-pic {
+    width: 96px;
+    font-size: 2.4rem;
+    margin-top: -62px;
+    position: relative;
+    z-index: 2;
+    border: 4px solid rgba(30,26,26,.95);
+  }
+  .m-left h3 {
+    margin: 14px 0 8px;
+    font-size: clamp(1.9rem,9vw,2.4rem);
+  }
+  .m-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 30ch;
+  }
+  .m-brand {
+    margin-top: 14px;
+    font-size: .72rem;
+  }
+  .m-social {
+    margin-top: 18px;
+  }
+  .m-social a,
+  .m-social span {
+    width: 46px;
+    height: 46px;
+  }
+  /* Back button stays visible while the card scrolls */
+  #member .x {
+    position: sticky;
+    top: 10px;
+    left: auto;
+    right: auto;
+    display: block;
+    margin: 10px 0 -44px 16px;
+    z-index: 5;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: rgba(0,0,0,.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    text-shadow: 0 1px 4px rgba(0,0,0,.6);
+  }
+  #member .x:hover {
+    background: rgba(0,0,0,.45);
+  }
+}
