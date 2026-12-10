@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnapBox by Kalembang</title>
+<link rel="icon" href="assets/logo/logo.png">
+<meta name="description" content="SnapBox is a portable photobooth with a phone holder and built-in thermal printer, developed by Kalembang (BMMA 3-101).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=Figtree:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Intro splash: logo + name, camera flash, then fades out (press any key to skip) -->
+<div id="intro" aria-hidden="true">
+  <div class="in-glow"></div>
+  <div class="in-box">
+    <img class="in-logo" src="assets/logo/logo.png" alt="">
+    <div class="in-name"><span>S</span><span>n</span><span>a</span><span>p</span><span>B</span><span>o</span><span>x</span></div>
+    <p class="in-tag">Bring the booth anywhere.</p>
+    <div class="in-bar"><i></i></div>
+  </div>
+  <div class="in-flash"></div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById("intro");
+  if (!el) return;
+  document.body.classList.add("intro-on");
+  var done = false;
+  function end() {
+    if (done) return;
+    done = true;
+    el.classList.add("out");
+    // release the site's entrance animations (header, hero, printer...) as the intro fades away
+    document.body.classList.remove("intro-on");
+    setTimeout(function () { el.remove(); }, 650);
+  }
+  setTimeout(end, 2800);
+  addEventListener("keydown", end, { once: true });
+})();
+</script>
+
+<!-- Animated background: soft glows, floating photo-booth bits, occasional camera-flash glow -->
+<div class="bg" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <i class="f polaroid" style="--x:6%;--s:64px;--d:34s;--dl:-6s;--r:-14deg;--sw:40px"></i>
+  <i class="f ring" style="--x:18%;--s:44px;--d:28s;--dl:-18s;--r:0deg;--sw:-30px"></i>
+  <i class="f polaroid" style="--x:31%;--s:52px;--d:40s;--dl:-24s;--r:10deg;--sw:-50px"></i>
+  <i class="f spark" style="--x:44%;--s:22px;--d:26s;--dl:-9s;--r:0deg;--sw:30px"></i>
+  <i class="f ring" style="--x:57%;--s:60px;--d:38s;--dl:-30s;--r:0deg;--sw:50px"></i>
+  <i class="f polaroid" style="--x:68%;--s:72px;--d:36s;--dl:-14s;--r:16deg;--sw:-40px"></i>
+  <i class="f spark" style="--x:79%;--s:28px;--d:30s;--dl:-2s;--r:0deg;--sw:-20px"></i>
+  <i class="f polaroid" style="--x:90%;--s:56px;--d:32s;--dl:-21s;--r:-8deg;--sw:30px"></i>
+  <i class="f ring" style="--x:95%;--s:38px;--d:27s;--dl:-12s;--r:0deg;--sw:-30px"></i>
+  <i class="f spark" style="--x:12%;--s:18px;--d:24s;--dl:-16s;--r:0deg;--sw:20px"></i>
+  <i class="f spark" style="--x:62%;--s:16px;--d:29s;--dl:-27s;--r:0deg;--sw:-25px"></i>
+  <i class="f polaroid" style="--x:50%;--s:46px;--d:44s;--dl:-35s;--r:-18deg;--sw:35px"></i>
+</div>
+
+<header class="bar">
+  <a href="#home" class="brand" aria-label="SnapBox home"><img src="assets/logo/logo.png" alt="SnapBox"></a>
+  <nav id="nav" aria-label="Main">
+    <span class="slider" aria-hidden="true"></span>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#product">Product</a><a href="#journey">Journey</a><a href="#survey">Survey</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#contact" class="nav-cta">Get a quote</a>
+  </nav>
+  <div class="bar-end">
+    <div class="bar-cta">
+        <a href="#contact" class="fill">Get a quote</a>
+    </div>
+    <button id="menu" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main>
+<div class="page" id="home" hidden>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <h1>Bring the booth anywhere.</h1>
+    <p class="lead">SnapBox is a portable photobooth for cafés, shops and events. Your phone takes the photo, the built-in thermal printer hands over the keepsake.</p>
+    <p class="who">Made by Kalembang, BMMA 3-101</p>
+    <div class="actions">
+      <a class="btn solid" href="#product">See the product</a>
+      <a class="btn line" href="#contact">Get a quote</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="printer" aria-hidden="true">
+      <div class="p-body">
+        <span class="p-led"></span>
+        <span class="p-name">SnapBox</span>
+        <div class="p-slot"></div>
+      </div>
+      <div class="receipt-wrap">
+        <div class="receipt">
+          <img class="r-logo" src="assets/logo/logo.png" alt="">
+          <p class="r-sub">Photo booth · print ready</p>
+          <div class="r-photo"><img src="assets/story/story.jpg" alt=""></div>
+          <p class="r-line"><span>Moment</span><span>captured</span></p>
+          <p class="r-line"><span>Thermal print</span><span>yes</span></p>
+          <p class="r-tag">Don’t just capture the moment. Give it something to last.</p>
+          <div class="barcode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="about" hidden>
+<section class="sec wrap fit">
+  <div class="cols">
+    <div class="prose">
+      <h2>A student company building a smaller photobooth.</h2>
+      <p>Kalembang is the company our BMMA 3-101 group built to develop, test and promote SnapBox. The idea came from a simple observation: people want an interactive experience at their business or event, but traditional photobooths are bulky, expensive and tied to fixed venues.</p>
+      <p>Phones also hold hundreds of pictures that are rarely revisited. SnapBox turns a shot into a printed, receipt-style keepsake right where the moment happens.</p>
+      <p>Our objectives are to make photobooth experiences easier to bring to more locations, help small businesses add an engaging service, and create new revenue for them.</p>
+    </div>
+    <dl class="values">
+      <div><dt>Portability</dt><dd>Easy to carry and set up anywhere.</dd></div>
+      <div><dt>Affordability</dt><dd>Budget-friendly for small and medium-sized businesses.</dd></div>
+      <div><dt>Accessibility</dt><dd>Photobooth experiences for more people and businesses.</dd></div>
+    </dl>
+  </div>
+  <div class="trio">
+    <article><h3>Mission</h3><p>To help businesses create engaging experiences and keep customers entertained while they wait.</p></article>
+    <article><h3>Vision</h3><p>To help more small businesses offer interactive customer experiences in more locations.</p></article>
+    <article><h3>Value</h3><p>To help people capture meaningful moments and turn those pictures into lasting memories.</p></article>
+  </div>
+</section>
+</div>
+
+<div class="page" id="product" hidden>
+<section class="sec dark fit">
+  <div class="wrap split">
+    <div class="shot"><img src="assets/product/product-side.png" alt="SnapBox prototype from the side, showing suction phone holder and printer"></div>
+    <div>
+      <h2>SnapBox</h2>
+      <p class="lead">A compact booth that holds your phone and prints what it shoots.</p>
+      <ul class="ticks">
+        <li><b>Portable, compact body.</b> Carry it to a café table, a school event or a pop-up.</li>
+        <li><b>Phone holder.</b> Silicone suction pads keep the smartphone steady for photo capture.</li>
+        <li><b>Built-in thermal printer.</b> Instant receipt-style prints, with no ink to refill.</li>
+        <li><b>Customizable.</b> Colors, photo layouts and business logos.</li>
+      </ul>
+      <div class="offer">
+        <article><h3>Buy a unit</h3><p>Cafés, restaurants, salons, boutiques, resorts and event organizers purchase and customize SnapBox for their own use.</p></article>
+        <article><h3>Book our service</h3><p>We bring SnapBox to birthdays, school events and celebrations, and show the product while serving guests.</p></article>
+      </div>
+      <p class="note">Pricing is still being validated. In our survey, ₱1,000–1,999 and ₱5,000 or more were the most chosen ranges (27.3% each). Ask us for a quote.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="journey" hidden>
+<section class="sec wrap fit">
+  <h2>From sketch to a unit you can hold.</h2>
+  <ol class="steps">
+    <li>
+      <img src="assets/product/prototype.jpg" alt="Initial SnapBox mockup in black with white printer base, three angles">
+      <h3>Initial prototype</h3>
+      <p>A digital mockup of a black case with a suction phone holder over a printer base that feeds out a paper strip.</p>
+    </li>
+    <li>
+      <img src="assets/product/product-front.png" class="cut" alt="Built SnapBox prototype in white">
+      <h3>Improved prototype</h3>
+      <p>We built a physical white unit with the phone holder pads on the tower and a dedicated printer compartment. Feedback asked for easy setup and good photo quality, so the build stays simple: place the phone, snap, print.</p>
+    </li>
+    <li class="pair">
+      <div><img src="assets/product/variation-1.jpg" alt="Variation 1 sketch with LED light, silicone sticky pad, battery at the back and mini printer compartment"><img src="assets/product/variation-2.jpg" alt="Variation 2 sketch with an additional carry handle"></div>
+      <h3>Product variations</h3>
+      <p><b>Variation 1</b> adds a battery-powered LED light for clearer photos, a silicone sticky pad and a mini printer compartment. <b>Variation 2</b> adds a carry handle for portability, the quality every respondent called important.</p>
+    </li>
+  </ol>
+</section>
+</div>
+
+<div class="page" id="survey" hidden>
+<section class="sec dark fit" data-tabs>
+  <div class="wrap">
+    <h2>11 business people. Every one likely to buy.</h2>
+    <p class="lead">We surveyed people in our network who run or take part in business decisions. All 11 were likely or very likely to buy SnapBox.</p>
+    <div class="chips dd" role="group" aria-label="Survey views">
+      <div class="dd-wrap">
+        <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false"><span class="dd-label">Results</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" role="listbox" hidden>
+          <button data-f="results">Results</button><button data-f="features">What matters most</button><button data-f="insights">What we learned</button>
+        </div>
+      </div>
+    </div>
+    <div class="stack">
+<div data-c="results"><div class="charts" id="charts"></div></div>
+<div data-c="features">
+  <div class="feat-grid">
+    <div class="chart feat"><h3>Top features</h3><p class="sub">Each respondent could pick up to three.</p><div id="features"></div></div>
+    <div class="stats">
+      <div class="stat"><strong>10 of 11</strong><span>picked easy setup and operation</span></div>
+      <div class="stat"><strong>8 of 11</strong><span>picked good photo quality</span></div>
+      <div class="stat"><strong>All 11</strong><span>said portability is important</span></div>
+    </div>
+  </div>
+</div>
+<div data-c="insights">
+  <div class="stats four">
+    <div class="stat"><strong>11</strong><span>business people surveyed</span></div>
+    <div class="stat"><strong>100%</strong><span>likely or very likely to buy</span></div>
+    <div class="stat"><strong>63.6%</strong><span>found the concept very appealing</span></div>
+    <div class="stat"><strong>10 of 11</strong><span>said it could improve customer engagement</span></div>
+  </div>
+  <div class="trio light">
+    <article><h3>What we learned</h3><p>Concept, design and usefulness all scored positive. Easy setup and photo quality were the top picks.</p></article>
+    <article><h3>What changed because of it</h3><p>We prioritized a clear start button, better lighting and print testing, a lighter portable build with a handle, and more price testing before setting a final price.</p></article>
+    <article><h3>A limit to note</h3><p>The survey wrongly said SnapBox has no photo printing, so respondents did not evaluate the printer. The sample is also small and comes from our own network.</p></article>
+  </div>
+  <p class="meta">Google Forms survey · ages 18–24 (36.4%), 25–34 (45.5%), 35–44 (18.2%) · retail, entertainment, food and beverage, events, procurement and telecommunications; two not in business</p>
+</div>
+</div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="gallery" hidden>
+<section class="sec wrap fit stretch" data-tabs>
+  <h2>Booth design and gallery</h2>
+  <div class="chips dd" role="group" aria-label="Gallery sections">
+    <div class="dd-wrap">
+      <button type="button" class="dd-toggle" aria-haspopup="listbox" aria-expanded="false"><span class="dd-label">Booth design</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="dd-menu" role="listbox" hidden>
+        <button data-f="booth">Booth design</button><button data-f="ads">Advertising</button><button data-f="product">Product</button><button data-f="story">Commercial storyboard</button><button data-f="inspo">Inspiration</button>
+      </div>
+    </div>
+  </div>
+  <div class="gstage"><div class="g g-booth" data-c="booth"><figure><img src="assets/booth/booth-2.jpg" alt="Booth front view with counter, SnapBox sign and backdrop"><figcaption>Front view</figcaption></figure><figure><img src="assets/booth/booth-1.jpg" alt="Booth three-quarter view with red curved backdrop"><figcaption>Three-quarter view</figcaption></figure><figure><img src="assets/booth/booth-3.jpg" alt="Booth side angle"><figcaption>Side angle</figcaption></figure></div><div class="g g-ads" data-c="ads"><figure><img src="assets/ads/ad-facebook.jpg" alt="Facebook post: How it works"><figcaption>Facebook post</figcaption></figure><figure><img src="assets/ads/ad-banner.jpg" alt="Web banner: Book now"><figcaption>Web banner</figcaption></figure><figure><img src="assets/ads/ad-instagram.jpg" alt="Instagram post: Make every moment count"><figcaption>Instagram post</figcaption></figure><figure><img src="assets/ads/ad-print-1.jpg" alt="Printed ad: Bring the booth anywhere"><figcaption>Printed ad: product</figcaption></figure><figure><img src="assets/ads/ad-print-2.jpg" alt="Printed ad: Bring SnapBox to your next event"><figcaption>Printed ad: events</figcaption></figure></div><div class="g g-prod" data-c="product"><figure><img src="assets/product/prototype.jpg" alt="Initial mockup, four views"><figcaption>Initial mockup</figcaption></figure><figure><img src="assets/product/product-side.png" class="cut" alt="Built prototype, side"><figcaption>Built prototype</figcaption></figure><figure><img src="assets/product/product-front.png" class="cut" alt="Built prototype, front"><figcaption>Built prototype, front</figcaption></figure></div><div class="g g-story" data-c="story"><figure><img src="assets/story/story-1.jpg" alt="Detail shot texting"><figcaption>Detail shot texting</figcaption></figure><figure><img src="assets/story/story-2.jpg" alt="Establishing shot"><figcaption>Establishing shot</figcaption></figure><figure><img src="assets/story/story-3.jpg" alt="Product placement"><figcaption>Product placement</figcaption></figure><figure><img src="assets/story/story-4.jpg" alt="Match cut transition"><figcaption>Match cut transition</figcaption></figure><figure><img src="assets/story/story-5.jpg" alt="Taking a picture with SnapBox"><figcaption>Taking a picture with SnapBox</figcaption></figure><figure><img src="assets/story/story-6.jpg" alt="SnapBox point of view"><figcaption>SnapBox point of view</figcaption></figure></div><div class="g g-inspo" data-c="inspo"><figure><img src="assets/inspiration/inspiration-1.jpg" alt="Event photobooth reference"><figcaption>Reference booth</figcaption></figure><figure><img src="assets/inspiration/inspiration-2.jpg" alt="Pedestal photobooth reference"><figcaption>Reference booth</figcaption></figure><figure><img src="assets/inspiration/inspiration-3.jpg" alt="Lit photobooth reference"><figcaption>Reference booth</figcaption></figure></div></div>
+  <div class="stack gnotes">
+    <p class="gnote" data-c="booth">Our proposed exhibit: a counter and branded backdrop with the logo on both, SnapBox units on display, and the red curve repeating the brand color.</p>
+    <p class="gnote" data-c="ads">Social posts, a web banner and two printed ads for the SnapBox campaign.</p>
+    <p class="gnote" data-c="product">From the first mockup to the built prototype.</p>
+    <p class="gnote" data-c="story">Six scenes for the SnapBox commercial.</p>
+    <p class="gnote" data-c="inspo">Photobooths we looked at for ideas.</p>
+  </div>
+</section>
+</div>
+
+<div class="page" id="team" hidden>
+<section class="sec wrap fit" data-tabs>
+  <h2>Meet our team</h2>
+  <div class="chips" role="group" aria-label="Team view"><button data-f="cards">Profile view</button><button data-f="list">List view</button></div>
+  <div class="stack"><ul class="profiles" data-c="cards" id="cards"></ul><ul class="plist" data-c="list" id="plist"></ul></div>
+</section>
+</div>
+
+<div class="page" id="contact" hidden>
+<section class="sec dark fit">
+  <div class="wrap">
+    <h2>Let’s bring SnapBox to your place.</h2>
+    <div class="contact-grid">
+      <form class="info inquiry" id="inquiry" novalidate>
+          <h3>Send an inquiry</h3>
+
+          <div class="f-row">
+              <label>
+                  Name
+                  <input name="name" required autocomplete="name">
+                  <span class="field-error"></span>
+              </label>
+
+              <label>
+                  Email
+                  <input type="email" name="email" required autocomplete="email">
+                  <span class="field-error"></span>
+              </label>
+          </div>
+
+          <label>
+              I’m interested in
+              <select name="topic">
+                  <option>Buying a SnapBox unit</option>
+                  <option>Booking SnapBox for an event</option>
+                  <option>Something else</option>
+              </select>
+          </label>
+
+          <label>
+              Message
+              <textarea name="message" rows="4" required></textarea>
+              <span class="field-error"></span>
+          </label>
+
+          <button class="btn solid" type="submit">Send inquiry</button>
+          <p class="f-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer class="wrap foot">
+  <img src="assets/logo/logo.png" alt="SnapBox">
+  <p>Kalembang · BMMA 3-101 · © <span id="year"></span></p>
+</footer>
+
+<dialog id="member" aria-label="Team member profile">
+  <button class="x" aria-label="Close profile">← Back</button>
+  <div class="m-card">
+    <div class="m-left">
+      <div class="m-pic"></div>
+      <h3></h3>
+      <p class="m-desc"></p>
+      <ul class="m-social"></ul>
+    </div>
+    <div class="m-full"></div>
+  </div>
+</dialog>
+<dialog id="lb"><button aria-label="Close">×</button><div class="lb-imgs"></div></dialog>
+<script src="script.js"></script>
+</body>
+</html>
