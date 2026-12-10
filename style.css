@@ -3166,3 +3166,47 @@ body.intro-on main *::after {
     max-height: 42vh;
   }
 }
+/* ===== Mobile header fix =====
+   The later "#nav { position: relative }" rule overrode the mobile dropdown's
+   position, so the hidden menu stayed in the flow and stretched the header bar
+   into a giant pill. Re-declare the dropdown here, after everything else. */
+@media (max-width:860px) {
+  .bar {
+    align-items: center;
+  }
+  #nav {
+    position: absolute;
+    inset: calc(100% + 10px) 0 auto 0;
+    width: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    border-radius: 24px;
+    background: rgba(30,26,26,.97);
+    border: 1px solid var(--glass-line);
+    box-shadow: 0 18px 40px rgba(0,0,0,.55);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: transform .25s, opacity .25s, visibility .25s;
+  }
+  #nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  #nav a {
+    padding: 13px 16px;
+    font-size: 1rem;
+  }
+  #nav a.on {
+    background: rgba(230,57,70,.16);
+    color: #fff;
+  }
+  #nav .slider {
+    display: none;
+  }
+}
